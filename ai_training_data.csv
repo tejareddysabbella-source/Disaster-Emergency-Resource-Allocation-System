@@ -1,0 +1,31 @@
+incident_type,severity,people_affected,distance_km,resource_type,capacity,allocated
+Flood,Critical,20,0.5,Rescue Boat,30,1
+Flood,High,15,2.0,Rescue Boat,20,1
+Flood,Medium,10,4.0,Rescue Boat,20,1
+Flood,Critical,25,1.5,Rescue Boat,30,1
+Flood,High,30,3.0,Rescue Boat,30,1
+Flood,Medium,18,5.0,Rescue Boat,20,1
+Fire,Critical,8,1.0,Fire Engine,10,1
+Fire,High,10,0.0,Fire Engine,10,1
+Fire,High,7,3.0,Fire Engine,10,1
+Fire,Medium,5,5.0,Fire Engine,10,1
+Fire,Critical,12,2.0,Fire Engine,15,1
+Fire,High,20,8.0,Fire Engine,20,1
+Accident,Critical,5,1.0,Ambulance,5,1
+Accident,High,4,3.0,Ambulance,5,1
+Accident,Medium,3,4.0,Ambulance,5,1
+Accident,Critical,8,2.0,Ambulance,10,1
+Accident,High,5,6.0,Ambulance,10,1
+Accident,Medium,2,5.0,Ambulance,5,1
+Flood,Critical,20,10.0,Rescue Boat,30,0
+Flood,High,25,15.0,Rescue Boat,30,0
+Flood,Critical,40,3.0,Rescue Boat,20,0
+Fire,Critical,15,12.0,Fire Engine,10,0
+Fire,High,20,7.0,Fire Engine,10,0
+Fire,Critical,30,5.0,Ambulance,30,0
+Accident,Critical,10,10.0,Ambulance,5,0
+Accident,High,15,8.0,Ambulance,10,0
+Accident,Critical,8,6.0,Fire Engine,20,0
+Flood,High,20,4.0,Rescue Team,15,0
+Fire,Medium,8,3.0,Rescue Team,15,0
+Accident,High,5,2.0,Rescue Team,15,0

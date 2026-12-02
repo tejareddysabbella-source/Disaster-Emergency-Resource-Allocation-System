@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disaster Resource Allocation System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🚨 Disaster Resource Allocation System</h1>
+        <p>AI-Powered Incident Matching & Resource Management</p>
+    </header>
+
+    <main>
+
+        <section class="dashboard">
+
+            <h2>Officer Dashboard</h2>
+
+            <button onclick="loadIncidents()">
+                🔄 Refresh Incidents
+            </button>
+
+            <div id="incidents">
+                Loading incidents...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,3659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f5fb;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #5b2be0, #7654d9);
+            color: white;
+            padding: 18px 28px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-left h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header-left p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #5b2be0;
+            border: none;
+            padding: 9px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #eee;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .welcome h2 {
+            margin: 0;
+            color: #4730a8;
+        }
+
+        .welcome p {
+            margin-bottom: 0;
+            color: #666;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid #5b6ff5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card h4 {
+            margin: 0;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .stat-card .number {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4c3aa8;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: #4531a5;
+            font-size: 20px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .refresh-btn {
+            background: #eee;
+            color: #333;
+            padding: 8px 13px;
+        }
+
+        .refresh-btn:hover {
+            background: #ddd;
+        }
+
+        .ai-btn {
+            background: #6176e9;
+            color: white;
+            padding: 7px 12px;
+        }
+
+        .ai-btn:hover {
+            background: #4c62d8;
+        }
+
+        .allocate-btn {
+            background: #28a745;
+            color: white;
+            padding: 11px 18px;
+            font-size: 14px;
+        }
+
+        .allocate-btn:hover {
+            background: #218838;
+        }
+
+        .danger-btn {
+            background: #dc3545;
+            color: white;
+            padding: 7px 11px;
+        }
+
+        .success-btn {
+            background: #28a745;
+            color: white;
+            padding: 7px 11px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eeeefb;
+            color: #403199;
+            padding: 11px;
+            text-align: left;
+        }
+
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #fafaff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .badge-assigned {
+            background: #d7f2df;
+            color: #08772d;
+        }
+
+        .badge-pending {
+            background: #fff0c2;
+            color: #9a6900;
+        }
+
+        .badge-available {
+            background: #d7f2df;
+            color: #08772d;
+        }
+
+        .badge-busy {
+            background: #ffe1e1;
+            color: #a40000;
+        }
+
+        .badge-maintenance {
+            background: #e7e7e7;
+            color: #555;
+        }
+
+        .badge-active {
+            background: #d7f2df;
+            color: #08772d;
+        }
+
+        .badge-inactive {
+            background: #ffe1e1;
+            color: #a40000;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .shelter-assignment-form {
+            margin: 16px 0 20px;
+            padding: 16px;
+            background: #f8f7ff;
+            border: 1px solid #e5e0fb;
+            border-radius: 9px;
+        }
+
+        .shelter-assignment-form h3 {
+            margin: 0 0 12px;
+            color: #4531a5;
+            font-size: 16px;
+        }
+
+        .shelter-help {
+            margin: 10px 0 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5b2be0;
+        }
+
+        .add-btn {
+            margin-top: 12px;
+            background: #7544b5;
+            color: white;
+            padding: 10px 16px;
+        }
+
+        .add-btn:hover {
+            background: #62349d;
+        }
+
+        #aiResult {
+            display: none;
+            background: #f4f2ff;
+            border-left: 5px solid #643de0;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        #aiResult h3 {
+            margin-top: 0;
+            color: #4932a8;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .ai-box {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .ai-box strong {
+            display: block;
+            color: #555;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .ai-box span {
+            font-size: 17px;
+            font-weight: bold;
+            color: #4932a8;
+        }
+
+        .ai-message {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .allocation-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+        }
+
+        .allocation-area h4 {
+            margin-top: 0;
+            color: #218838;
+        }
+
+        .allocation-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .allocation-controls select {
+            min-width: 280px;
+        }
+
+        .already-assigned {
+            margin-top: 18px;
+            padding: 12px;
+            background: #e9f8ee;
+            border-radius: 6px;
+            color: #08772d;
+            font-weight: bold;
+        }
+
+        .small-select {
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        .status-message {
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        .success-message {
+            background: #e9f8ee;
+            color: #08772d;
+        }
+
+        .error-message {
+            background: #ffeaea;
+            color: #a40000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ai-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="header-left">
+
+        <h1>
+            🚨 Disaster & Emergency Resource Allocation System
+        </h1>
+
+        <p>
+            AI-Powered Administration Dashboard
+        </p>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="admin-badge">
+            👑 Administrator
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h2>
+            Welcome, Administrator 👋
+        </h2>
+
+        <p>
+            Manage incidents, resources, users and AI-powered emergency response.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h4>
+                Total Incidents
+            </h4>
+
+            <div
+                class="number"
+                id="totalIncidents">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h4>
+                Pending Incidents
+            </h4>
+
+            <div
+                class="number"
+                id="pendingIncidents">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h4>
+                Assigned Incidents
+            </h4>
+
+            <div
+                class="number"
+                id="assignedIncidents">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h4>
+                Available Resources
+            </h4>
+
+            <div
+                class="number"
+                id="availableResources">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INCIDENT MANAGEMENT -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>
+                🚨 Incident Management
+            </h2>
+
+            <button
+                class="refresh-btn"
+                onclick="loadAll()">
+
+                🔄 Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>People</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>AI Matching</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="incidentTableBody">
+
+                    <tr>
+
+                        <td colspan="7">
+                            Loading incidents...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- AI RESULT -->
+
+        <div id="aiResult">
+
+            <h3>
+                🤖 AI Resource Recommendation
+            </h3>
+
+            <div id="aiContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESOURCE MANAGEMENT -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>
+                🚒 Resource Management
+            </h2>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Resource Name
+                </label>
+
+                <input
+                    type="text"
+                    id="resourceName"
+                    placeholder="Example: Ambulance 2">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Resource Type
+                </label>
+
+                <select id="resourceType">
+
+                    <option value="">
+                        Select Type
+                    </option>
+
+                    <option value="Rescue Boat">
+                        Rescue Boat
+                    </option>
+
+                    <option value="Fire Engine">
+                        Fire Engine
+                    </option>
+
+                    <option value="Ambulance">
+                        Ambulance
+                    </option>
+
+                    <option value="Rescue Team">
+                        Rescue Team
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="resourceLocation"
+                    placeholder="Example: Chennai">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Capacity
+                </label>
+
+                <input
+                    type="number"
+                    id="resourceCapacity"
+                    placeholder="Example: 20">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="resourceLatitude"
+                    placeholder="Example: 13.0827">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="any"
+                    id="resourceLongitude"
+                    placeholder="Example: 80.2707">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Status
+                </label>
+
+                <select id="resourceStatus">
+
+                    <option value="Available">
+                        Available
+                    </option>
+
+                    <option value="Busy">
+                        Busy
+                    </option>
+
+                    <option value="Maintenance">
+                        Maintenance
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="add-btn"
+            onclick="addResource()">
+
+            ➕ Add Resource
+
+        </button>
+
+    </div>
+
+
+    <!-- CURRENT RESOURCES -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>
+                📦 Current Resources
+            </h2>
+
+            <button
+                class="refresh-btn"
+                onclick="loadResources()">
+
+                🔄 Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="resourceTableBody">
+
+                    <tr>
+
+                        <td colspan="7">
+                            Loading resources...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- USER MANAGEMENT -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>
+                👥 User Management
+            </h2>
+
+            <button
+                class="refresh-btn"
+                onclick="loadUsers()">
+
+                🔄 Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="userTableBody">
+
+                    <tr>
+
+                        <td colspan="7">
+                            Loading users...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ALLOCATION MANAGEMENT -->
+
+    <div class="section">
+
+        <div class="section-header">
+
+            <h2>
+                🚑 Allocation Management
+            </h2>
+
+            <button
+                class="refresh-btn"
+                onclick="loadAllocations()">
+
+                🔄 Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Incident</th>
+                        <th>Resource</th>
+                        <th>Officer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="allocationTableBody">
+
+                    <tr>
+
+                        <td colspan="6">
+                            Loading allocations...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    Disaster & Emergency Resource Allocation System © 2026
+
+</footer>
+
+<!-- SHELTER MANAGEMENT -->
+<div class="section">
+
+    <div class="section-header">
+        <h2>🏠 Shelter Management</h2>
+
+        <button class="refresh-btn" onclick="loadShelters()">
+            🔄 Refresh
+        </button>
+    </div>
+
+    <!-- ASSIGN PEOPLE TO A SHELTER -->
+    <form
+        class="shelter-assignment-form"
+        id="shelterAssignmentForm"
+        onsubmit="assignPeopleToShelter(event)">
+
+        <h3>Assign People to Shelter</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="shelterIncidentSelect">Incident</label>
+                <select id="shelterIncidentSelect" required>
+                    <option value="">Loading incidents...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="shelterSelect">Available Shelter</label>
+                <select id="shelterSelect" required>
+                    <option value="">Loading shelters...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="assignedPeople">Number of People</label>
+                <input
+                    type="number"
+                    id="assignedPeople"
+                    min="1"
+                    step="1"
+                    placeholder="Enter number of people"
+                    required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="add-btn">
+            Assign to Shelter
+        </button>
+
+        <p class="shelter-help">
+            The system checks shelter capacity and prevents assigning more people
+            than the incident population.
+        </p>
+
+    </form>
+    <!-- END SHELTER ASSIGNMENT FORM -->
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Shelter ID</th>
+                    <th>Shelter Name</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Occupied</th>
+                    <th>Available Spaces</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="shelterTableBody">
+                <tr>
+                    <td colspan="7">Loading shelters...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<!-- END SHELTER MANAGEMENT -->
+<script>
+
+// ======================================
+// SHELTER MANAGEMENT
+// ======================================
+
+async function loadShelterIncidentOptions() {
+    const select = document.getElementById("shelterIncidentSelect");
+
+    if (!select) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/incidents");
+        const incidents = await response.json();
+
+        if (!response.ok || !Array.isArray(incidents)) {
+            throw new Error(
+                incidents.message || "Unable to load incidents"
+            );
+        }
+
+        select.innerHTML = '<option value="">Select an Incident</option>';
+
+        if (incidents.length === 0) {
+            select.innerHTML = '<option value="">No incidents found</option>';
+            return;
+        }
+
+        incidents.forEach(incident => {
+            const option = document.createElement("option");
+            option.value = incident.incident_id;
+            option.dataset.people = incident.people_affected ?? 0;
+
+            option.textContent =
+                `#${incident.incident_id} - ${incident.incident_type} - ` +
+                `${incident.location} (${incident.people_affected} people)`;
+
+            select.appendChild(option);
+        });
+
+    } catch (error) {
+        console.error("Incident options loading error:", error);
+        select.innerHTML =
+            '<option value="">Unable to load incidents</option>';
+    }
+}
+
+
+async function assignPeopleToShelter(event) {
+    event.preventDefault();
+
+    const incidentId =
+        document.getElementById("shelterIncidentSelect").value;
+
+    const shelterId =
+        document.getElementById("shelterSelect").value;
+
+    const assignedPeople =
+        document.getElementById("assignedPeople").value;
+
+    if (!incidentId || !shelterId || !assignedPeople) {
+        alert("Please select an incident, a shelter and the number of people.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/assign-shelter", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                incident_id: Number(incidentId),
+                shelter_id: Number(shelterId),
+                assigned_people: Number(assignedPeople)
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Unable to assign people to shelter");
+        }
+
+        alert(
+            `Success! ${data.assigned_people} people assigned to ` +
+            `${data.shelter_name}. Remaining spaces: ${data.available_spaces}.`
+        );
+
+        document.getElementById("shelterAssignmentForm").reset();
+
+        await loadShelters();
+        await loadShelterIncidentOptions();
+
+    } catch (error) {
+        alert("Shelter assignment failed: " + error.message);
+    }
+}
+
+
+async function loadShelters() {
+    const tbody = document.getElementById("shelterTableBody");
+
+    if (!tbody) {
+        console.error("Shelter table body not found");
+        return;
+    }
+
+    tbody.innerHTML = "";
+    
+    const loadingRow = document.createElement("tr");
+    const loadingCell = document.createElement("td");
+    loadingCell.colSpan = 7;
+    loadingCell.textContent = "Loading shelters...";
+    loadingRow.appendChild(loadingCell);
+    tbody.appendChild(loadingRow);
+
+    try {
+        const response = await fetch("/api/shelters");
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Unable to load shelters");
+        }
+
+        const shelters = data.shelters || [];
+
+        const shelterSelect =
+            document.getElementById("shelterSelect");
+
+        if (shelterSelect) {
+            shelterSelect.innerHTML =
+                '<option value="">Select an Available Shelter</option>';
+
+            const openShelters = shelters.filter(shelter =>
+                shelter.status === "Open" &&
+                Number(shelter.available_spaces) > 0
+            );
+
+            if (openShelters.length === 0) {
+                shelterSelect.innerHTML =
+                    '<option value="">No open shelters with spaces available</option>';
+            } else {
+                openShelters.forEach(shelter => {
+                    const option = document.createElement("option");
+                    option.value = shelter.shelter_id;
+                    option.textContent =
+                        `${shelter.shelter_name} - ${shelter.location} ` +
+                        `(${shelter.available_spaces} spaces available)`;
+                    shelterSelect.appendChild(option);
+                });
+            }
+        }
+
+        tbody.innerHTML = "";
+
+        if (shelters.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 7;
+            cell.textContent = "No shelters found.";
+            row.appendChild(cell);
+            tbody.appendChild(row);
+            return;
+        }
+
+        shelters.forEach(shelter => {
+            const row = document.createElement("tr");
+
+            const values = [
+                shelter.shelter_id,
+                shelter.shelter_name,
+                shelter.location,
+                shelter.capacity,
+                shelter.occupied_count,
+                shelter.available_spaces,
+                shelter.status
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
+
+            tbody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Shelter loading error:", error);
+
+        tbody.innerHTML = "";
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 7;
+        cell.textContent = "Failed to load shelters. Please try again.";
+        row.appendChild(cell);
+        tbody.appendChild(row);
+    }
+}
+
+// Load shelter and incident choices when the Admin page opens
+loadShelters();
+loadShelterIncidentOptions();
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    window.location.href = "/logout";
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+async function loadDashboard() {
+
+    try {
+
+        const response =
+            await fetch("/api/dashboard");
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to load dashboard"
+            );
+
+        }
+
+
+        document.getElementById(
+            "totalIncidents"
+        ).textContent =
+            data.total_incidents ?? 0;
+
+
+        document.getElementById(
+            "pendingIncidents"
+        ).textContent =
+            data.pending_incidents ?? 0;
+
+
+        document.getElementById(
+            "assignedIncidents"
+        ).textContent =
+            data.assigned_incidents ?? 0;
+
+
+        document.getElementById(
+            "availableResources"
+        ).textContent =
+            data.available_resources ?? 0;
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INCIDENTS
+===================================================== */
+
+async function loadIncidents() {
+
+    const tbody =
+        document.getElementById(
+            "incidentTableBody"
+        );
+
+
+    try {
+
+        const response =
+            await fetch("/api/incidents");
+
+
+        const incidents =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                incidents.message ||
+                "Unable to load incidents"
+            );
+
+        }
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            !Array.isArray(incidents) ||
+            incidents.length === 0
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+                        No incidents found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        incidents.forEach(
+            incident => {
+
+                const status =
+                    String(
+                        incident.status || ""
+                    ).trim();
+
+
+                const statusClass =
+                    status.toLowerCase() === "assigned"
+                        ? "badge-assigned"
+                        : "badge-pending";
+
+
+                let action;
+
+
+                if (
+                    status.toLowerCase() === "pending"
+                ) {
+
+                    action = `
+
+                        <button
+                            class="ai-btn"
+                            onclick="findAIResource(
+                                ${incident.incident_id}
+                            )">
+
+                            🤖 AI Match
+
+                        </button>
+
+                    `;
+
+                }
+
+                else {
+
+                    action = `
+
+                        <span
+                            class="badge badge-assigned">
+
+                            ✓ Assigned
+
+                        </span>
+
+                        <button
+                            class="ai-btn"
+                            style="margin-left:6px;"
+                            onclick="findAIResource(
+                                ${incident.incident_id}
+                            )">
+
+                            🤖 AI Match
+
+                        </button>
+
+                    `;
+
+                }
+
+
+                const row =
+                    document.createElement("tr");
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${incident.incident_id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            incident.incident_type
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            incident.location
+                        )}
+                    </td>
+
+                    <td>
+                        ${incident.people_affected}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            incident.severity
+                        )}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="badge ${statusClass}">
+
+                            ${escapeHtml(status)}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${action}
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(row);
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Incident error:",
+            error
+        );
+
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+                    Unable to load incidents.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   AI MATCHING
+   IMPORTANT FIX:
+   GET CURRENT INCIDENT STATUS FROM
+   /api/incidents INSTEAD OF TRUSTING
+   data.incident.status FROM /api/match
+===================================================== */
+
+async function findAIResource(incidentId) {
+
+    const resultBox =
+        document.getElementById(
+            "aiResult"
+        );
+
+
+    const content =
+        document.getElementById(
+            "aiContent"
+        );
+
+
+    resultBox.style.display =
+        "block";
+
+
+    content.innerHTML = `
+
+        <p>
+            🤖 AI is analyzing available resources...
+        </p>
+
+    `;
+
+
+    resultBox.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+
+    try {
+
+
+        /* =============================================
+           STEP 1
+           GET AI MATCHING RESULT
+        ============================================= */
+
+        const matchResponse =
+            await fetch(
+                `/api/match/${incidentId}`
+            );
+
+
+        const data =
+            await matchResponse.json();
+
+
+        if (!matchResponse.ok) {
+
+            throw new Error(
+                data.message ||
+                "AI matching failed"
+            );
+
+        }
+
+
+        if (!data.recommendation) {
+
+            content.innerHTML = `
+
+                <p>
+
+                    ⚠️ ${escapeHtml(
+                        data.message ||
+                        "No suitable resource available"
+                    )}
+
+                </p>
+
+            `;
+
+            return;
+
+        }
+
+
+        const recommendation =
+            data.recommendation;
+
+
+        /* =============================================
+           STEP 2
+           GET CURRENT INCIDENT LIST
+        ============================================= */
+
+        const incidentsResponse =
+            await fetch(
+                "/api/incidents"
+            );
+
+
+        const incidents =
+            await incidentsResponse.json();
+
+
+        if (!incidentsResponse.ok) {
+
+            throw new Error(
+                incidents.message ||
+                "Unable to verify incident status."
+            );
+
+        }
+
+
+        /* =============================================
+           STEP 3
+           FIND CURRENT INCIDENT
+        ============================================= */
+
+        const currentIncident =
+            Array.isArray(incidents)
+                ? incidents.find(
+                    incident =>
+                        Number(
+                            incident.incident_id
+                        ) === Number(incidentId)
+                )
+                : null;
+
+
+        if (!currentIncident) {
+
+            throw new Error(
+                "Incident could not be found."
+            );
+
+        }
+
+
+        /* =============================================
+           STEP 4
+           GET ACTUAL CURRENT STATUS
+        ============================================= */
+
+        const incidentStatus =
+            String(
+                currentIncident.status || ""
+            )
+            .trim()
+            .toLowerCase();
+
+
+        const isPending =
+            incidentStatus === "pending";
+
+
+        console.log(
+            "================================="
+        );
+
+        console.log(
+            "Incident ID:",
+            incidentId
+        );
+
+        console.log(
+            "Current Status:",
+            currentIncident.status
+        );
+
+        console.log(
+            "Is Pending:",
+            isPending
+        );
+
+        console.log(
+            "================================="
+        );
+
+
+        /* =============================================
+           AI VALUES
+        ============================================= */
+
+        const confidence =
+            recommendation.ai_confidence ??
+            recommendation.confidence ??
+            0;
+
+
+        const prediction =
+            recommendation.ai_prediction ??
+            recommendation.prediction ??
+            "Not Available";
+
+
+        const distance =
+            recommendation.distance_km ??
+            0;
+
+
+        const matchingScore =
+            recommendation.matching_score ??
+            recommendation.final_score ??
+            0;
+
+
+        /* =============================================
+           ALLOCATION SECTION
+        ============================================= */
+
+        let allocationSection = "";
+
+
+        if (isPending) {
+
+            allocationSection = `
+
+                <div class="allocation-area">
+
+                    <h4>
+                        🚑 Resource Allocation
+                    </h4>
+
+                    <p>
+
+                        The AI has recommended:
+
+                        <strong>
+                            ${escapeHtml(
+                                recommendation.resource_name ||
+                                "Recommended Resource"
+                            )}
+                        </strong>
+
+                    </p>
+
+
+                    <div class="allocation-controls">
+
+                        <label>
+
+                            <strong>
+                                Select Officer:
+                            </strong>
+
+                        </label>
+
+
+                        <select
+                            id="officerSelect"
+                            required>
+
+                            <option value="">
+                                Loading officers...
+                            </option>
+
+                        </select>
+
+
+                        <button
+                            class="allocate-btn"
+                            onclick="allocateFromAI(
+                                ${Number(
+                                    currentIncident.incident_id
+                                )},
+                                ${Number(
+                                    recommendation.resource_id
+                                )}
+                            )">
+
+                            🚑 Allocate Recommended Resource
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+        else {
+
+            allocationSection = `
+
+                <div class="already-assigned">
+
+                    ✓ This incident is already assigned.
+
+                    <br>
+
+                    <small>
+                        No new allocation is required.
+                    </small>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* =============================================
+           DISPLAY AI RESULT
+        ============================================= */
+
+        content.innerHTML = `
+
+            <p>
+
+                <strong>
+                    Incident:
+                </strong>
+
+                ${escapeHtml(
+                    currentIncident.incident_type ||
+                    data.incident?.incident_type ||
+                    ""
+                )}
+
+                -
+
+                ${escapeHtml(
+                    currentIncident.location ||
+                    data.incident?.location ||
+                    ""
+                )}
+
+            </p>
+
+
+            <div class="ai-grid">
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        Recommended Resource
+                    </strong>
+
+                    <span>
+
+                        ${escapeHtml(
+                            recommendation.resource_name ||
+                            "N/A"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        Resource Type
+                    </strong>
+
+                    <span>
+
+                        ${escapeHtml(
+                            recommendation.resource_type ||
+                            "N/A"
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        Capacity
+                    </strong>
+
+                    <span>
+
+                        ${recommendation.capacity ?? 0}
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        Distance
+                    </strong>
+
+                    <span>
+
+                        ${Number(
+                            distance
+                        ).toFixed(2)}
+
+                        km
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        Matching Score
+                    </strong>
+
+                    <span>
+
+                        ${Number(
+                            matchingScore
+                        ).toFixed(1)}
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        AI Prediction
+                    </strong>
+
+                    <span>
+
+                        ${escapeHtml(
+                            prediction
+                        )}
+
+                    </span>
+
+                </div>
+
+
+                <div class="ai-box">
+
+                    <strong>
+                        AI Confidence
+                    </strong>
+
+                    <span>
+
+                        ${Number(
+                            confidence
+                        ).toFixed(1)}%
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="ai-message">
+
+                <strong>
+                    🤖 AI Explanation
+                </strong>
+
+
+                <ul>
+
+                    <li>
+                        Resource type matches
+                        the incident requirement.
+                    </li>
+
+                    <li>
+                        Resource capacity is
+                        sufficient for the affected people.
+                    </li>
+
+                    <li>
+                        Resource is currently available.
+                    </li>
+
+                    <li>
+                        Distance is considered
+                        during ranking.
+                    </li>
+
+                    <li>
+                        The Decision Tree ML model
+                        provides the suitability prediction.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            ${allocationSection}
+
+        `;
+
+
+        /* =============================================
+           LOAD OFFICERS
+           ONLY FOR PENDING INCIDENT
+        ============================================= */
+
+        if (isPending) {
+
+            await loadActiveOfficers();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "AI matching error:",
+            error
+        );
+
+
+        content.innerHTML = `
+
+            <div class="error-message">
+
+                ❌ ${escapeHtml(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD ACTIVE OFFICERS
+===================================================== */
+
+async function loadActiveOfficers() {
+
+    const select =
+        document.getElementById(
+            "officerSelect"
+        );
+
+
+    if (!select) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/users"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to load officers"
+            );
+
+        }
+
+
+        const users =
+            data.users || [];
+
+
+        const officers =
+            users.filter(
+                user =>
+                    user.role === "Officer" &&
+                    user.status === "Active"
+            );
+
+
+        select.innerHTML = `
+
+            <option value="">
+                Select an Officer
+            </option>
+
+        `;
+
+
+        if (officers.length === 0) {
+
+            select.innerHTML = `
+
+                <option value="">
+                    No active officers available
+                </option>
+
+            `;
+
+            return;
+
+        }
+
+
+        officers.forEach(
+            officer => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+
+                option.value =
+                    officer.user_id;
+
+
+                option.textContent =
+                    `${officer.name} - ${officer.email}`;
+
+
+                select.appendChild(
+                    option
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Officer loading error:",
+            error
+        );
+
+
+        select.innerHTML = `
+
+            <option value="">
+                Unable to load officers
+            </option>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   ALLOCATE FROM AI RECOMMENDATION
+===================================================== */
+
+async function allocateFromAI(
+    incidentId,
+    resourceId
+) {
+
+    const officerSelect =
+        document.getElementById(
+            "officerSelect"
+        );
+
+
+    if (!officerSelect) {
+
+        alert(
+            "Officer selection is not available."
+        );
+
+        return;
+
+    }
+
+
+    const officerId =
+        officerSelect.value;
+
+
+    if (!officerId) {
+
+        alert(
+            "Please select an Officer first."
+        );
+
+        return;
+
+    }
+
+
+    const selectedOfficer =
+        officerSelect.options[
+            officerSelect.selectedIndex
+        ].text;
+
+
+    const confirmed =
+        confirm(
+
+            "Allocate this resource?\n\n" +
+
+            "Incident ID: " +
+            incidentId +
+
+            "\nResource ID: " +
+            resourceId +
+
+            "\nOfficer: " +
+            selectedOfficer
+
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    await allocateResource(
+        incidentId,
+        resourceId,
+        Number(officerId)
+    );
+
+}
+
+
+/* =====================================================
+   ALLOCATE RESOURCE
+===================================================== */
+
+async function allocateResource(
+    incidentId,
+    resourceId,
+    officerId
+) {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/allocate",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        incident_id:
+                            Number(incidentId),
+
+                        resource_id:
+                            Number(resourceId),
+
+                        officer_id:
+                            Number(officerId)
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Allocation failed"
+            );
+
+        }
+
+
+        alert(
+            "✅ Resource allocated successfully!"
+        );
+
+
+        document.getElementById(
+            "aiResult"
+        ).style.display = "none";
+
+
+        await loadAll();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Allocation error:",
+            error
+        );
+
+
+        alert(
+            "❌ " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD RESOURCES
+===================================================== */
+
+async function loadResources() {
+
+    const tbody =
+        document.getElementById(
+            "resourceTableBody"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/resources"
+            );
+
+
+        const resources =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                resources.message ||
+                "Unable to load resources"
+            );
+
+        }
+
+
+        tbody.innerHTML = "";
+
+
+        if (
+            !Array.isArray(resources) ||
+            resources.length === 0
+        ) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+                        No resources found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        resources.forEach(
+            resource => {
+
+                let badgeClass =
+                    "badge-available";
+
+
+                if (
+                    resource.status === "Busy"
+                ) {
+
+                    badgeClass =
+                        "badge-busy";
+
+                }
+
+                else if (
+                    resource.status ===
+                    "Maintenance"
+                ) {
+
+                    badgeClass =
+                        "badge-maintenance";
+
+                }
+
+                else if (
+                    resource.status ===
+                    "Assigned"
+                ) {
+
+                    badgeClass =
+                        "badge-assigned";
+
+                }
+
+
+                let action = "";
+
+
+                if (
+                    resource.status ===
+                    "Assigned"
+                ) {
+
+                    action = `
+
+                        <span
+                            class="badge badge-assigned">
+
+                            Controlled by allocation
+
+                        </span>
+
+                    `;
+
+                }
+
+                else {
+
+                    action = `
+
+                        <select
+                            class="small-select"
+                            onchange="updateResourceStatus(
+                                ${resource.resource_id},
+                                this.value
+                            )">
+
+
+                            <option
+                                value="Available"
+                                ${
+                                    resource.status ===
+                                    "Available"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Available
+
+                            </option>
+
+
+                            <option
+                                value="Busy"
+                                ${
+                                    resource.status ===
+                                    "Busy"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Busy
+
+                            </option>
+
+
+                            <option
+                                value="Maintenance"
+                                ${
+                                    resource.status ===
+                                    "Maintenance"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Maintenance
+
+                            </option>
+
+
+                        </select>
+
+                    `;
+
+                }
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${resource.resource_id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            resource.resource_name
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            resource.resource_type
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            resource.location
+                        )}
+                    </td>
+
+                    <td>
+                        ${resource.capacity}
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="badge ${badgeClass}">
+
+                            ${escapeHtml(
+                                resource.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${action}
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(row);
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Resource error:",
+            error
+        );
+
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+                    Unable to load resources.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   ADD RESOURCE
+===================================================== */
+
+async function addResource() {
+
+    const resourceName =
+        document.getElementById(
+            "resourceName"
+        ).value.trim();
+
+
+    const resourceType =
+        document.getElementById(
+            "resourceType"
+        ).value;
+
+
+    const location =
+        document.getElementById(
+            "resourceLocation"
+        ).value.trim();
+
+
+    const capacity =
+        document.getElementById(
+            "resourceCapacity"
+        ).value;
+
+
+    const latitude =
+        document.getElementById(
+            "resourceLatitude"
+        ).value;
+
+
+    const longitude =
+        document.getElementById(
+            "resourceLongitude"
+        ).value;
+
+
+    const status =
+        document.getElementById(
+            "resourceStatus"
+        ).value;
+
+
+    if (
+        !resourceName ||
+        !resourceType ||
+        !location ||
+        !capacity ||
+        !latitude ||
+        !longitude
+    ) {
+
+        alert(
+            "Please fill all resource fields."
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/resources",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        resource_name:
+                            resourceName,
+
+                        resource_type:
+                            resourceType,
+
+                        location:
+                            location,
+
+                        capacity:
+                            Number(capacity),
+
+                        latitude:
+                            Number(latitude),
+
+                        longitude:
+                            Number(longitude),
+
+                        status:
+                            status
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to add resource"
+            );
+
+        }
+
+
+        alert(
+            "✅ Resource added successfully!"
+        );
+
+
+        document.getElementById(
+            "resourceName"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceType"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceLocation"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceCapacity"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceLatitude"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceLongitude"
+        ).value = "";
+
+
+        document.getElementById(
+            "resourceStatus"
+        ).value = "Available";
+
+
+        await loadResources();
+
+        await loadDashboard();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Add resource error:",
+            error
+        );
+
+
+        alert(
+            "❌ " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE RESOURCE STATUS
+===================================================== */
+
+async function updateResourceStatus(
+    resourceId,
+    status
+) {
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/resources/${resourceId}/status`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        status:
+                            status
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to update resource"
+            );
+
+        }
+
+
+        await loadResources();
+
+        await loadDashboard();
+
+    }
+
+    catch (error) {
+
+        alert(
+            "❌ " +
+            error.message
+        );
+
+
+        await loadResources();
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD USERS
+===================================================== */
+
+async function loadUsers() {
+
+    const tbody =
+        document.getElementById(
+            "userTableBody"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/users"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to load users"
+            );
+
+        }
+
+
+        const users =
+            data.users || [];
+
+
+        tbody.innerHTML = "";
+
+
+        if (users.length === 0) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+                        No users found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        users.forEach(
+            user => {
+
+                const statusClass =
+                    user.status === "Active"
+                        ? "badge-active"
+                        : "badge-inactive";
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${user.user_id}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.name
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.email
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            user.phone || "-"
+                        )}
+                    </td>
+
+                    <td>
+
+                        <select
+                            class="small-select"
+                            onchange="updateUserRole(
+                                ${user.user_id},
+                                this.value
+                            )">
+
+
+                            <option
+                                value="Citizen"
+                                ${
+                                    user.role ===
+                                    "Citizen"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Citizen
+
+                            </option>
+
+
+                            <option
+                                value="Officer"
+                                ${
+                                    user.role ===
+                                    "Officer"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Officer
+
+                            </option>
+
+
+                            <option
+                                value="Admin"
+                                ${
+                                    user.role ===
+                                    "Admin"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Admin
+
+                            </option>
+
+
+                        </select>
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="badge ${statusClass}">
+
+                            ${escapeHtml(
+                                user.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        ${
+                            user.status ===
+                            "Active"
+
+                                ? `
+
+                                    <button
+                                        class="danger-btn"
+                                        onclick="updateUserStatus(
+                                            ${user.user_id},
+                                            'Inactive'
+                                        )">
+
+                                        Deactivate
+
+                                    </button>
+
+                                `
+
+                                : `
+
+                                    <button
+                                        class="success-btn"
+                                        onclick="updateUserStatus(
+                                            ${user.user_id},
+                                            'Active'
+                                        )">
+
+                                        Activate
+
+                                    </button>
+
+                                `
+                        }
+
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "User error:",
+            error
+        );
+
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+                    Unable to load users.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE USER STATUS
+===================================================== */
+
+async function updateUserStatus(
+    userId,
+    status
+) {
+
+    const confirmed =
+        confirm(
+            `Are you sure you want to change this user's status to ${status}?`
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/users/${userId}/status`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        status:
+                            status
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to update user status"
+            );
+
+        }
+
+
+        alert(
+            "✅ User status updated."
+        );
+
+
+        await loadUsers();
+
+    }
+
+    catch (error) {
+
+        alert(
+            "❌ " +
+            error.message
+        );
+
+
+        await loadUsers();
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE USER ROLE
+===================================================== */
+
+async function updateUserRole(
+    userId,
+    role
+) {
+
+    const confirmed =
+        confirm(
+            `Change this user's role to ${role}?`
+        );
+
+
+    if (!confirmed) {
+
+        await loadUsers();
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/users/${userId}/role`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        role:
+                            role
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to update role"
+            );
+
+        }
+
+
+        alert(
+            "✅ User role updated."
+        );
+
+
+        await loadUsers();
+
+    }
+
+    catch (error) {
+
+        alert(
+            "❌ " +
+            error.message
+        );
+
+
+        await loadUsers();
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD ALLOCATIONS
+===================================================== */
+
+async function loadAllocations() {
+
+    const tbody =
+        document.getElementById(
+            "allocationTableBody"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/allocations"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Unable to load allocations"
+            );
+
+        }
+
+
+        const allocations =
+            data.allocations || [];
+
+
+        tbody.innerHTML = "";
+
+
+        if (allocations.length === 0) {
+
+            tbody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="6">
+                        No allocations found.
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        allocations.forEach(
+            allocation => {
+
+                const statusClass =
+                    allocation.status ===
+                    "Assigned"
+                        ? "badge-assigned"
+                        : "badge-pending";
+
+
+                let dateText = "-";
+
+
+                if (
+                    allocation.assigned_at
+                ) {
+
+                    dateText =
+                        new Date(
+                            allocation.assigned_at
+                        ).toLocaleString();
+
+                }
+
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${allocation.allocation_id}
+                    </td>
+
+
+                    <td>
+
+                        #${allocation.incident_id}
+
+                        <br>
+
+                        <small>
+
+                            ${escapeHtml(
+                                allocation.incident_type ||
+                                ""
+                            )}
+
+                            -
+
+                            ${escapeHtml(
+                                allocation.incident_location ||
+                                ""
+                            )}
+
+                        </small>
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            allocation.resource_name ||
+                            "N/A"
+                        )}
+
+                        <br>
+
+                        <small>
+
+                            ${escapeHtml(
+                                allocation.resource_type ||
+                                ""
+                            )}
+
+                        </small>
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            allocation.officer_name ||
+                            "N/A"
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            dateText
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="badge ${statusClass}">
+
+                            ${escapeHtml(
+                                allocation.status
+                            )}
+
+                        </span>
+
+                    </td>
+
+                `;
+
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Allocation error:",
+            error
+        );
+
+
+        tbody.innerHTML = `
+
+            <tr>
+
+                <td colspan="6">
+                    Unable to load allocations.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   LOAD EVERYTHING
+===================================================== */
+
+async function loadAll() {
+
+    await Promise.all([
+
+        loadDashboard(),
+
+        loadIncidents(),
+
+        loadResources(),
+
+        loadUsers(),
+
+        loadAllocations()
+
+    ]);
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+loadAll();
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Disaster Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+        }
+
+        .login-container {
+            width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #667eea,
+                #764ba2
+            );
+
+            color: white;
+            border: none;
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #d63031;
+
+            padding: 12px;
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e6f7e6;
+            color: #218838;
+
+            padding: 12px;
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        .register-section {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+
+            border-top: 1px solid #eee;
+
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register-link {
+            display: inline-block;
+            margin-top: 10px;
+
+            color: #667eea;
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media (max-width: 450px) {
+            .login-container {
+                width: 90%;
+                padding: 30px 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Logo -->
+        <div class="logo">🚨</div>
+
+        <!-- Heading -->
+        <h1>Welcome Back</h1>
+
+        <p class="subtitle">
+            Disaster & Emergency Resource Allocation System
+        </p>
+
+        <!-- Error Message -->
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Success Message -->
+        {% if success %}
+        <div class="success">
+            {{ success }}
+        </div>
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <!-- Email -->
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <!-- Login Button -->
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                🔐 Login
+            </button>
+
+        </form>
+
+        <!-- Registration Section -->
+        <div class="register-section">
+
+            <div>
+                Don't have an account?
+            </div>
+
+            <a
+                href="{{ url_for('register') }}"
+                class="register-link"
+            >
+                📝 Create New Account
+            </a>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            AI-Powered Emergency Resource Management
+        </div>
+
+    </div>
+
+</body>
+
+</html>

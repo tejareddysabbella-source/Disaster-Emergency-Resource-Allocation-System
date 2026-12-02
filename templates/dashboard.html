@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disaster Resource Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            color: #222;
+            font-size: 16px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #5b2be0;
+            color: white;
+            padding: 22px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        header p {
+            margin: 8px 0;
+            font-size: 17px;
+        }
+
+        .user-info {
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        .logout-button {
+            display: inline-block;
+            margin-left: 15px;
+            padding: 8px 16px;
+            background: white;
+            color: #5b2be0;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .logout-button:hover {
+            background: #eeeeee;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 96%;
+            max-width: 1600px;
+            margin: 25px auto;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            color: #444;
+            font-size: 17px;
+        }
+
+        .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #5b2be0;
+        }
+
+        /* =========================
+           TOP DASHBOARD
+        ========================= */
+
+        .top-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .section h2 {
+            margin: 0 0 20px;
+            font-size: 22px;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status-section p {
+            font-size: 17px;
+            margin: 20px 0;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* =========================
+           FORMS
+        ========================= */
+
+        .incident-form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        #incidentForm input,
+        #incidentForm select,
+        #incidentForm textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        #incidentForm textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        #incidentForm input:focus,
+        #incidentForm select:focus,
+        #incidentForm textarea:focus {
+            outline: none;
+            border-color: #5b2be0;
+            box-shadow: 0 0 4px rgba(91, 43, 224, 0.25);
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .ai-button {
+            background: #5b2be0;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .ai-button:hover {
+            background: #4520b5;
+        }
+
+        .create-button {
+            margin-top: 22px;
+        }
+
+        /* =========================
+           MESSAGES
+        ========================= */
+
+        #incidentMessage {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .success-message {
+            color: green;
+        }
+
+        .error-message {
+            color: red;
+        }
+
+        /* =========================
+           ANALYTICS
+        ========================= */
+
+        .analytics-section {
+            margin-top: 20px;
+        }
+
+        .analytics-section h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            min-height: 300px;
+        }
+
+        .chart-card h3 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        .chart-row {
+            margin-bottom: 20px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .bar-background {
+            width: 100%;
+            height: 25px;
+            background: #eeeeee;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            background: #5b2be0;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+
+        .empty-chart {
+            text-align: center;
+            padding: 40px 10px;
+            color: #777;
+        }
+
+        /* =========================
+           INCIDENT TABLE
+        ========================= */
+
+        .incident-section {
+            margin-top: 20px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        th {
+            background: #5b2be0;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f2ff;
+        }
+
+        /* =========================
+           STATUS COLORS
+        ========================= */
+
+        .pending {
+            color: #e67e00;
+            font-weight: bold;
+        }
+
+        .assigned {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* =========================
+           AI RESULT
+        ========================= */
+
+        #aiResult {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            background: #f1edff;
+            border-left: 5px solid #5b2be0;
+        }
+
+        #aiResult h3 {
+            margin-top: 0;
+            color: #5b2be0;
+            font-size: 22px;
+        }
+
+        #aiResult p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        #aiResult hr {
+            border: none;
+            border-top: 1px solid #aaa;
+            margin: 20px 0;
+        }
+
+        .recommendation-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid #5b2be0;
+        }
+
+        .recommendation-box h4 {
+            margin-top: 0;
+            color: #5b2be0;
+            font-size: 20px;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+        }
+
+        .explanation-box h4 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .explanation-box ul {
+            padding-left: 25px;
+        }
+
+        .explanation-box li {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .final-reason {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f6f9;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           AI NOTICE
+        ========================= */
+
+        .citizen-notice {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff8e6;
+            border-left: 5px solid #f0ad00;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1200px) {
+
+            .top-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .incident-form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 94%;
+            }
+
+            .incident-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>
+        🚨 Disaster & Emergency Resource Allocation System
+    </h1>
+
+    <p>
+        AI-Powered Incident Matching Dashboard
+    </p>
+
+    <div class="user-info">
+
+        Logged in as:
+
+        <strong>
+            {{ session.get("name", "User") }}
+        </strong>
+
+        —
+
+        <strong>
+            {{ session.get("role", "Citizen") }}
+        </strong>
+
+        <a href="/logout" class="logout-button">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <!-- =========================
+         DASHBOARD STATISTICS
+    ========================= -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Incidents</h3>
+
+            <div
+                class="number"
+                id="totalIncidents">
+                -
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Pending Incidents</h3>
+
+            <div
+                class="number"
+                id="pendingIncidents">
+                -
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Assigned Incidents</h3>
+
+            <div
+                class="number"
+                id="assignedIncidents">
+                -
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Available Resources</h3>
+
+            <div
+                class="number"
+                id="availableResources">
+                -
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOP DASHBOARD
+    ========================= -->
+
+    <div class="top-dashboard">
+
+        <!-- RESOURCE STATUS -->
+
+        <div class="section status-section">
+
+            <h2>
+                📊 Resource Allocation Status
+            </h2>
+
+            <p>
+                Assigned Resources:
+                <strong id="assignedResources">
+                    -
+                </strong>
+            </p>
+
+            <p>
+                Available Resources:
+                <strong id="availableResources2">
+                    -
+                </strong>
+            </p>
+
+            <p>
+                System Status:
+
+                <span
+                    class="status"
+                    id="systemStatus">
+                    Loading...
+                </span>
+            </p>
+
+        </div>
+
+
+        <!-- REPORT INCIDENT -->
+
+        <div class="section">
+
+            <h2>
+                🚨 Report New Incident
+            </h2>
+
+            <form id="incidentForm">
+
+                <div class="incident-form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Incident Type
+                        </label>
+
+                        <select
+                            id="incident_type"
+                            required>
+
+                            <option value="">
+                                Select Incident Type
+                            </option>
+
+                            <option value="Flood">
+                                Flood
+                            </option>
+
+                            <option value="Fire">
+                                Fire
+                            </option>
+
+                            <option value="Accident">
+                                Accident
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            required
+                            placeholder="Example: Chennai">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Latitude
+                        </label>
+
+                        <input
+                            type="number"
+                            id="latitude"
+                            step="any"
+                            required
+                            placeholder="13.0827">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Longitude
+                        </label>
+
+                        <input
+                            type="number"
+                            id="longitude"
+                            step="any"
+                            required
+                            placeholder="80.2707">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            rows="3"
+                            required
+                            placeholder="Describe the incident"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            People Affected
+                        </label>
+
+                        <input
+                            type="number"
+                            id="people_affected"
+                            min="1"
+                            required
+                            placeholder="Example: 10">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Severity
+                        </label>
+
+                        <select
+                            id="severity"
+                            required>
+
+                            <option value="">
+                                Select Severity
+                            </option>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                            <option value="Critical">
+                                Critical
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <button
+                            type="submit"
+                            class="ai-button create-button">
+
+                            🚨 Create Incident
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            <p id="incidentMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         DASHBOARD ANALYTICS
+    ========================= -->
+
+    <div class="analytics-section">
+
+        <h2>
+            📊 Dashboard Analytics
+        </h2>
+
+        <div class="charts-container">
+
+            <!-- INCIDENT TYPE -->
+
+            <div class="chart-card">
+
+                <h3>
+                    🚨 Incidents by Type
+                </h3>
+
+                <div id="incidentTypeChart">
+
+                    <div class="empty-chart">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEVERITY -->
+
+            <div class="chart-card">
+
+                <h3>
+                    ⚠️ Incidents by Severity
+                </h3>
+
+                <div id="severityChart">
+
+                    <div class="empty-chart">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESOURCE STATUS -->
+
+            <div class="chart-card">
+
+                <h3>
+                    🚑 Resource Status
+                </h3>
+
+                <div id="resourceStatusChart">
+
+                    <div class="empty-chart">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         INCIDENT MANAGEMENT
+    ========================= -->
+
+    <div class="section incident-section">
+
+        <h2>
+            🚨 My Incident Management
+        </h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>People Affected</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="incidentsBody">
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            <div class="empty-chart">
+                                Loading incidents...
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =========================
+             AI RESULT
+        ========================= -->
+
+        <div id="aiResult">
+
+            <h3>
+                🤖 AI Resource Recommendation
+            </h3>
+
+            <div id="aiResultContent"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =====================================================
+       USER INFORMATION
+    ===================================================== */
+
+    const USER_ROLE =
+        "{{ session.get('role', 'Citizen') }}";
+
+    console.log(
+        "Logged in role:",
+        USER_ROLE
+    );
+
+
+    /* =====================================================
+       LOAD DASHBOARD
+    ===================================================== */
+
+    async function loadDashboard() {
+
+        try {
+
+            const response =
+                await fetch("/api/dashboard");
+
+            if (!response.ok) {
+                throw new Error(
+                    "Dashboard API failed"
+                );
+            }
+
+            const data =
+                await response.json();
+
+            if (data.status !== "success") {
+                throw new Error(
+                    data.message ||
+                    "Dashboard API error"
+                );
+            }
+
+            document.getElementById(
+                "totalIncidents"
+            ).textContent =
+                data.total_incidents;
+
+            document.getElementById(
+                "pendingIncidents"
+            ).textContent =
+                data.pending_incidents;
+
+            document.getElementById(
+                "assignedIncidents"
+            ).textContent =
+                data.assigned_incidents;
+
+            document.getElementById(
+                "availableResources"
+            ).textContent =
+                data.available_resources;
+
+            document.getElementById(
+                "assignedResources"
+            ).textContent =
+                data.assigned_resources;
+
+            document.getElementById(
+                "availableResources2"
+            ).textContent =
+                data.available_resources;
+
+            document.getElementById(
+                "systemStatus"
+            ).textContent =
+                "Connected";
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Dashboard Error:",
+                error
+            );
+
+            document.getElementById(
+                "systemStatus"
+            ).textContent =
+                "Error";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       INCIDENT TYPE CHART
+    ===================================================== */
+
+    function updateIncidentTypeChart(incidents) {
+
+        const chart =
+            document.getElementById(
+                "incidentTypeChart"
+            );
+
+        const counts = {
+            Flood: 0,
+            Fire: 0,
+            Accident: 0
+        };
+
+        incidents.forEach(incident => {
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    counts,
+                    incident.incident_type
+                )
+            ) {
+
+                counts[
+                    incident.incident_type
+                ]++;
+
+            }
+
+        });
+
+        const total =
+            incidents.length;
+
+        if (total === 0) {
+
+            chart.innerHTML =
+                `<div class="empty-chart">
+                    No incidents available
+                </div>`;
+
+            return;
+        }
+
+        let html = "";
+
+        Object.entries(counts).forEach(
+            ([type, count]) => {
+
+                const percentage =
+                    (count / total) * 100;
+
+                html += `
+                    <div class="chart-row">
+
+                        <div class="chart-label">
+
+                            <span>
+                                ${type}
+                            </span>
+
+                            <span>
+                                ${count}
+                            </span>
+
+                        </div>
+
+                        <div class="bar-background">
+
+                            <div
+                                class="bar"
+                                style="width: ${percentage}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }
+        );
+
+        chart.innerHTML =
+            html;
+    }
+
+
+    /* =====================================================
+       SEVERITY CHART
+    ===================================================== */
+
+    function updateSeverityChart(incidents) {
+
+        const chart =
+            document.getElementById(
+                "severityChart"
+            );
+
+        const counts = {
+
+            Critical: 0,
+            High: 0,
+            Medium: 0,
+            Low: 0
+
+        };
+
+        incidents.forEach(incident => {
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    counts,
+                    incident.severity
+                )
+            ) {
+
+                counts[
+                    incident.severity
+                ]++;
+
+            }
+
+        });
+
+        const total =
+            incidents.length;
+
+        if (total === 0) {
+
+            chart.innerHTML =
+                `<div class="empty-chart">
+                    No incidents available
+                </div>`;
+
+            return;
+        }
+
+        let html = "";
+
+        Object.entries(counts).forEach(
+            ([severity, count]) => {
+
+                const percentage =
+                    (count / total) * 100;
+
+                html += `
+                    <div class="chart-row">
+
+                        <div class="chart-label">
+
+                            <span>
+                                ${severity}
+                            </span>
+
+                            <span>
+                                ${count}
+                            </span>
+
+                        </div>
+
+                        <div class="bar-background">
+
+                            <div
+                                class="bar"
+                                style="width: ${percentage}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }
+        );
+
+        chart.innerHTML =
+            html;
+    }
+
+
+    /* =====================================================
+       RESOURCE STATUS CHART
+    ===================================================== */
+
+    function updateResourceStatusChart(resources) {
+
+        const chart =
+            document.getElementById(
+                "resourceStatusChart"
+            );
+
+        if (!chart) {
+            return;
+        }
+
+        const counts = {
+
+            Available: 0,
+            Assigned: 0,
+            Busy: 0,
+            Maintenance: 0
+
+        };
+
+        resources.forEach(resource => {
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    counts,
+                    resource.status
+                )
+            ) {
+
+                counts[
+                    resource.status
+                ]++;
+
+            }
+
+        });
+
+        const total =
+            resources.length;
+
+        if (total === 0) {
+
+            chart.innerHTML =
+                `<div class="empty-chart">
+                    No resources available
+                </div>`;
+
+            return;
+        }
+
+        let html = "";
+
+        Object.entries(counts).forEach(
+            ([status, count]) => {
+
+                const percentage =
+                    (count / total) * 100;
+
+                html += `
+                    <div class="chart-row">
+
+                        <div class="chart-label">
+
+                            <span>
+                                ${status}
+                            </span>
+
+                            <span>
+                                ${count}
+                            </span>
+
+                        </div>
+
+                        <div class="bar-background">
+
+                            <div
+                                class="bar"
+                                style="width: ${percentage}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }
+        );
+
+        chart.innerHTML =
+            html;
+    }
+
+
+    /* =====================================================
+       LOAD INCIDENTS
+    ===================================================== */
+
+    async function loadIncidents() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/incidents"
+                );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to fetch incidents"
+                );
+
+            }
+
+            const incidents =
+                await response.json();
+
+            updateIncidentTypeChart(
+                incidents
+            );
+
+            updateSeverityChart(
+                incidents
+            );
+
+            const tableBody =
+                document.getElementById(
+                    "incidentsBody"
+                );
+
+            tableBody.innerHTML = "";
+
+
+            if (incidents.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            No incidents found
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+
+            incidents.forEach(incident => {
+
+                const row =
+                    document.createElement("tr");
+
+
+                /* STATUS */
+
+                let statusHTML;
+
+                if (
+                    incident.status ===
+                    "Pending"
+                ) {
+
+                    statusHTML = `
+                        <span class="pending">
+                            ⏳ Pending
+                        </span>
+                    `;
+
+                }
+
+                else {
+
+                    statusHTML = `
+                        <span class="assigned">
+                            ✓ Assigned
+                        </span>
+                    `;
+
+                }
+
+
+                /* ACTION */
+
+                let actionHTML;
+
+                if (
+                    incident.status ===
+                    "Pending"
+                ) {
+
+                    actionHTML = `
+                        <button
+                            class="ai-button"
+                            onclick="findAIResource(${incident.incident_id})">
+
+                            🤖 Find AI Resource
+
+                        </button>
+                    `;
+
+                }
+
+                else {
+
+                    actionHTML = `
+                        <span class="assigned">
+                            ✓ Assigned
+                        </span>
+                    `;
+
+                }
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${incident.incident_id}
+                    </td>
+
+                    <td>
+                        ${incident.incident_type}
+                    </td>
+
+                    <td>
+                        ${incident.location}
+                    </td>
+
+                    <td>
+                        ${incident.people_affected}
+                    </td>
+
+                    <td>
+                        ${incident.severity}
+                    </td>
+
+                    <td>
+                        ${statusHTML}
+                    </td>
+
+                    <td>
+                        ${actionHTML}
+                    </td>
+
+                `;
+
+
+                tableBody.appendChild(row);
+
+            });
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Incident Error:",
+                error
+            );
+
+            document.getElementById(
+                "incidentsBody"
+            ).innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+
+                        ❌ Failed to load incidents
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FIND AI RESOURCE
+    ===================================================== */
+
+    async function findAIResource(incidentId) {
+
+        try {
+
+            const response =
+                await fetch(
+                    `/api/match/${incidentId}`
+                );
+
+
+            const result =
+                await response.json();
+
+
+            console.log(
+                "AI MATCH RESULT:",
+                result
+            );
+
+
+            const aiResult =
+                document.getElementById(
+                    "aiResult"
+                );
+
+            const aiResultContent =
+                document.getElementById(
+                    "aiResultContent"
+                );
+
+
+            aiResult.style.display =
+                "block";
+
+
+            /* =========================
+               NO RECOMMENDATION
+            ========================= */
+
+            if (!result.recommendation) {
+
+                aiResultContent.innerHTML = `
+
+                    <div class="explanation-box">
+
+                        <h4>
+                            ⚠️ AI Matching Result
+                        </h4>
+
+                        <p>
+
+                            ❌ No suitable resource
+                            is currently available.
+
+                        </p>
+
+                        <p>
+
+                            The system checks:
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Resource type
+                            </li>
+
+                            <li>
+                                Resource capacity
+                            </li>
+
+                            <li>
+                                Resource availability
+                            </li>
+
+                            <li>
+                                Distance
+                            </li>
+
+                            <li>
+                                AI suitability prediction
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                `;
+
+                alert(
+                    "❌ No suitable resource available currently."
+                );
+
+                return;
+            }
+
+
+            /* =========================
+               RECOMMENDED RESOURCE
+            ========================= */
+
+            const resource =
+                result.recommendation;
+
+
+            aiResultContent.innerHTML = `
+
+                <div class="recommendation-box">
+
+                    <h4>
+                        🤖 AI Recommended Resource
+                    </h4>
+
+
+                    <p>
+
+                        <strong>
+                            Incident ID:
+                        </strong>
+
+                        ${result.incident.incident_id}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Incident Type:
+                        </strong>
+
+                        ${result.incident.incident_type}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Location:
+                        </strong>
+
+                        ${result.incident.location}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            People Affected:
+                        </strong>
+
+                        ${result.incident.people_affected}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Severity:
+                        </strong>
+
+                        ${result.incident.severity}
+
+                    </p>
+
+
+                    <hr>
+
+
+                    <p>
+
+                        <strong>
+                            Recommended Resource:
+                        </strong>
+
+                        ${resource.resource_name}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Resource Type:
+                        </strong>
+
+                        ${resource.resource_type}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Capacity:
+                        </strong>
+
+                        ${resource.capacity}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Distance:
+                        </strong>
+
+                        ${resource.distance_km} km
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Matching Score:
+                        </strong>
+
+                        ${resource.matching_score} / 100
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            AI Prediction:
+                        </strong>
+
+                        ${resource.ai_prediction}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            AI Confidence:
+                        </strong>
+
+                        ${resource.ai_confidence}%
+
+                    </p>
+
+                </div>
+
+
+                <div class="explanation-box">
+
+                    <h4>
+                        💡 AI Explanation
+                    </h4>
+
+
+                    <ul>
+
+                        <li>
+                            ✓ Resource type matches the
+                            required incident resource.
+                        </li>
+
+
+                        <li>
+                            ✓ Resource capacity
+                            <strong>
+                                ${resource.capacity}
+                            </strong>
+                            is sufficient for
+                            <strong>
+                                ${result.incident.people_affected}
+                            </strong>
+                            affected people.
+                        </li>
+
+
+                        <li>
+                            ✓ The resource is currently
+                            <strong>
+                                Available
+                            </strong>.
+                        </li>
+
+
+                        <li>
+                            ✓ Distance from the incident is
+                            <strong>
+                                ${resource.distance_km} km
+                            </strong>.
+                        </li>
+
+
+                        <li>
+                            ✓ Matching score is
+                            <strong>
+                                ${resource.matching_score}/100
+                            </strong>.
+                        </li>
+
+
+                        <li>
+                            ✓ Decision Tree ML prediction:
+                            <strong>
+                                ${resource.ai_prediction}
+                            </strong>.
+                        </li>
+
+
+                        <li>
+                            ✓ AI confidence:
+                            <strong>
+                                ${resource.ai_confidence}%
+                            </strong>.
+                        </li>
+
+                    </ul>
+
+
+                    <div class="final-reason">
+
+                        <strong>
+                            🤖 AI Decision:
+                        </strong>
+
+                        <br><br>
+
+                        ${resource.resource_name}
+
+                        is recommended because it matches
+                        the required resource type, has
+                        sufficient capacity, is currently
+                        available, and has a strong
+                        matching score.
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     CITIZEN/OFFICER NOTICE
+                ========================= -->
+
+                <div class="citizen-notice">
+
+                    🚑 Resource allocation is performed
+                    by an Administrator.
+
+                    <br><br>
+
+                    Your incident has been sent to the
+                    resource management system.
+
+                </div>
+
+            `;
+
+
+            /* =========================
+               AI POPUP
+            ========================= */
+
+            alert(
+
+                "🤖 AI RESOURCE RECOMMENDATION\n\n" +
+
+                "Incident ID: " +
+                result.incident.incident_id +
+
+                "\nIncident Type: " +
+                result.incident.incident_type +
+
+                "\nLocation: " +
+                result.incident.location +
+
+                "\nPeople Affected: " +
+                result.incident.people_affected +
+
+                "\nSeverity: " +
+                result.incident.severity +
+
+                "\n\nRecommended Resource: " +
+                resource.resource_name +
+
+                "\nResource Type: " +
+                resource.resource_type +
+
+                "\nCapacity: " +
+                resource.capacity +
+
+                "\nDistance: " +
+                resource.distance_km +
+                " km" +
+
+                "\nMatching Score: " +
+                resource.matching_score +
+                " / 100" +
+
+                "\nAI Prediction: " +
+                resource.ai_prediction +
+
+                "\nAI Confidence: " +
+                resource.ai_confidence +
+                "%" +
+
+                "\n\n🚑 Only an Administrator can allocate this resource."
+
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "AI Matching Error:",
+                error
+            );
+
+            alert(
+                "❌ Error while finding AI resource."
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       CREATE INCIDENT
+    ===================================================== */
+
+    document.getElementById(
+        "incidentForm"
+    ).addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const incidentMessage =
+                document.getElementById(
+                    "incidentMessage"
+                );
+
+
+            const incidentData = {
+
+                incident_type:
+                    document.getElementById(
+                        "incident_type"
+                    ).value,
+
+                description:
+                    document.getElementById(
+                        "description"
+                    ).value.trim(),
+
+                location:
+                    document.getElementById(
+                        "location"
+                    ).value.trim(),
+
+                latitude:
+                    parseFloat(
+                        document.getElementById(
+                            "latitude"
+                        ).value
+                    ),
+
+                longitude:
+                    parseFloat(
+                        document.getElementById(
+                            "longitude"
+                        ).value
+                    ),
+
+                people_affected:
+                    parseInt(
+                        document.getElementById(
+                            "people_affected"
+                        ).value
+                    ),
+
+                severity:
+                    document.getElementById(
+                        "severity"
+                    ).value
+
+            };
+
+
+            incidentMessage.innerHTML =
+                "Creating incident...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/incidents",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    incidentData
+                                )
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    response.ok &&
+                    result.status === "success"
+                ) {
+
+                    incidentMessage.innerHTML = `
+
+                        <span class="success-message">
+
+                            ✅ Incident created successfully!
+
+                            <br>
+
+                            Incident ID:
+                            ${result.incident_id}
+
+                            <br><br>
+
+                            Status:
+                            Pending
+
+                        </span>
+
+                    `;
+
+
+                    document.getElementById(
+                        "incidentForm"
+                    ).reset();
+
+
+                    await loadDashboard();
+
+                    await loadIncidents();
+
+                }
+
+                else {
+
+                    incidentMessage.innerHTML = `
+
+                        <span class="error-message">
+
+                            ❌
+                            ${
+                                result.message ||
+                                "Failed to create incident"
+                            }
+
+                        </span>
+
+                    `;
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Create Incident Error:",
+                    error
+                );
+
+                incidentMessage.innerHTML = `
+
+                    <span class="error-message">
+
+                        ❌ Error creating incident
+
+                    </span>
+
+                `;
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       LOAD RESOURCES
+    ===================================================== */
+
+    async function loadResources() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/resources"
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to fetch resources"
+                );
+
+            }
+
+
+            const resources =
+                await response.json();
+
+
+            updateResourceStatusChart(
+                resources
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Resource Error:",
+                error
+            );
+
+
+            const chart =
+                document.getElementById(
+                    "resourceStatusChart"
+                );
+
+
+            if (chart) {
+
+                chart.innerHTML = `
+
+                    <div class="empty-chart">
+
+                        ❌ Failed to load
+                        resource status
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       START DASHBOARD
+    ===================================================== */
+
+    loadDashboard();
+
+    loadIncidents();
+
+    loadResources();
+
+</script>
+
+</body>
+
+</html>
